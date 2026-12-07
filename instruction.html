@@ -13,11 +13,11 @@
         background-repeat: no-repeat;
         background-position: center;
         background-attachment: fixed;
-        overflow: hidden;
+        overflow: hidden auto;
         opacity: 1;
       }
       .page-title {
-        position: fixed;
+        position: absolute;
         top: 5%;
         left: 50%;
         width: 22vw;
@@ -37,7 +37,7 @@
         font-size: 3vw;
       }
       .language-container {
-        position: fixed;
+        position: absolute;
         top: 2.5vw;
         right: 5%;
         display: flex;
@@ -107,7 +107,6 @@
         width: 100%;
         max-width: 100%;
         overflow: visible;
-        direction: rtl; /* makes remaining slides stay on the left */
       }
 
       .mySwiper .swiper-wrapper {
@@ -144,10 +143,11 @@
         border: 0.5vw solid #f2c76f;
         border-radius: 1.5vw;
         box-shadow: 0 0.8vw 1.6vw rgba(0, 0, 0, 0.18);
-        padding: 1vw;
+        padding: 0;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        justify-content: flex-start;
+        justify-content: center;
         align-items: center;
         text-align: center;
       }
@@ -159,17 +159,9 @@
         line-height: 1.1;
       }
 
+      /* the slide text is only a data source; it is shown in the text box between the buttons */
       .custom-card p {
-        position: absolute;
-        width: 80%;
-        font-family: "BalooRegular", sans-serif;
-        font-size: 2vw;
-        line-height: 1.5;
-        color: #5e2bb0;
-        left: 50%;
-        top: 50%;
-        margin-top: 3vw;
-        transform: translate(-50%, -50%);
+        display: none;
       }
 
       .swiper-nav {
@@ -201,16 +193,38 @@
         right: 20%;
       }
 
+      /* bottom row: topic buttons at the extreme left and right, the text box between them */
       .topic-container {
         position: absolute;
-        bottom: 19%;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 45%;
+        top: 42vw;
+        left: 0;
+        width: 100%;
+        padding: 0 5vw;
+        transform: translateY(-50%);
         display: flex;
         justify-content: space-between;
+        align-items: center;
+        pointer-events: none;
+        z-index: 30;
+      }
+
+      .text-box {
+        flex: 1;
+        margin: 0 2vw;
+        padding: 1vw 1.5vw;
+        text-align: center;
+        font-family: "BalooRegular", sans-serif;
+        font-size: 2vw;
+        line-height: 1.4;
+        color: #5e2bb0;
+        background-color: rgba(255, 255, 255, 0.82);
+        border-radius: 1.2vw;
+        pointer-events: auto;
       }
       .topic-container .topic {
+        position: static;
+        width: 15vw;
+        pointer-events: auto;
         text-decoration: none;
         padding: 0.5vw 0vw;
         z-index: 900;
@@ -239,81 +253,166 @@
         color: #5e29a5;
       }
 
+      /* the visual fills the whole card; the text sits in the middle on top of it */
       .custom-card video {
-        width: 40%;
-        border-radius: 0.5vw;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+
+      /* Pranam arrow: replaces the next button on the last slide */
+      .pranam-link {
+        position: absolute;
+        top: 50%;
+        right: 17%;
+        width: 9vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        line-height: 0;
+        text-decoration: none;
+        z-index: 25;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-50%);
+        transition: opacity 0.4s ease;
+      }
+
+      .pranam-link.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        animation: pranamPop 1.2s ease-in-out infinite;
+      }
+
+      .pranam-link img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .pranam-link span {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-60%, -50%);
+        font-family: "BalooRegular", sans-serif;
+        font-size: 1.5vw;
+        line-height: 1;
+        color: #ffffff;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      @keyframes pranamPop {
+        0%,
+        100% {
+          transform: translateY(-50%) scale(1);
+        }
+        50% {
+          transform: translateY(-50%) scale(1.12);
+        }
       }
     </style>
   </head>
   <body>
-    <div class="page-title">
-      <span data-lang-key="title"></span>
-    </div>
-    <div class="language-container">
-      <div class="english active">E</div>
-      <div class="hindi">H</div>
-      <div class="gujrati">G</div>
-    </div>
-    <a class="home-button home-btn" href="index.html">
-      <img src="./assets/images/home.png" alt="" />
-    </a>
-
-    <div class="swiper-section">
-      <div class="swiper mySwiper">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <video src="./assets/videos/1.mp4" autoplay muted loop></video>
-              <p data-lang-key="slide-2.1"></p>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <video src="./assets/videos/2.mp4" autoplay muted loop></video>
-              <p data-lang-key="slide-2.2"></p>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <video src="./assets/videos/3.mp4" autoplay muted loop></video>
-              <p data-lang-key="slide-2.3"></p>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <video src="./assets/videos/4.mp4" autoplay muted loop></video>
-              <p data-lang-key="slide-2.4"></p>
-            </div>
-          </div>
+    <div class="main-container">
+      <div class="stage">
+        <div class="page-title">
+          <span data-lang-key="title"></span>
         </div>
-      </div>
+        <div class="language-container">
+          <div class="english active">E</div>
+          <div class="hindi">H</div>
+          <div class="gujrati">G</div>
+        </div>
+        <a class="home-button home-btn" href="index.html">
+          <img src="./assets/images/home.png" alt="" />
+        </a>
 
-      <div class="swiper-nav prev-btn">
-        <img src="./assets/images/prev-btn.png" alt="Previous" />
-      </div>
+        <div class="swiper-section">
+          <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <video src="./assets/videos/1.mp4" autoplay muted loop></video>
+                  <p data-lang-key="slide-2.1"></p>
+                </div>
+              </div>
 
-      <div class="swiper-nav next-btn">
-        <img src="./assets/images/next-btn.png" alt="Next" />
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <video src="./assets/videos/2.mp4" autoplay muted loop></video>
+                  <p data-lang-key="slide-2.2"></p>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <video src="./assets/videos/3.mp4" autoplay muted loop></video>
+                  <p data-lang-key="slide-2.3"></p>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <video src="./assets/videos/4.mp4" autoplay muted loop></video>
+                  <p data-lang-key="slide-2.4"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-nav prev-btn">
+            <img src="./assets/images/prev-btn.png" alt="Previous" />
+          </div>
+
+          <div class="swiper-nav next-btn">
+            <img src="./assets/images/next-btn.png" alt="Next" />
+          </div>
+
+          <a href="pranam.html" class="pranam-link">
+            <img src="./assets/images/pranam-arrow.png" alt="" />
+            <span data-lang-key="pranam"></span>
+          </a>
+        </div>
+
+        <div class="topic-container">
+          <a href="instruction.html" class="topic topic-1" data-lang-key="title-1">
+          </a>
+          <div class="text-box"></div>
+          <a
+            href="types-of-fast.html"
+            class="topic topic-2"
+            data-lang-key="title-2"
+          ></a>
+        </div>
+    
       </div>
     </div>
-    <div class="topic-container">
-      <a href="instruction.html" class="topic topic-1" data-lang-key="title-1">
-      </a>
-      <a
-        href="types-of-fast.html"
-        class="topic topic-2"
-        data-lang-key="title-2"
-      ></a>
-    </div>
+
     <script src="./assets/js/swiper-bundle.min.js"></script>
     <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
     <script>
       const prevBtn = document.querySelector(".prev-btn");
       const nextBtn = document.querySelector(".next-btn");
+      const pranamLink = document.querySelector(".pranam-link");
+
+      // the text box between the buttons mirrors the active slide's text (also after a language change)
+      const textBox = document.querySelector(".text-box");
+
+      function syncTextBox(sw) {
+        const inst = sw || swiper;
+        const slide = inst.slides[inst.activeIndex];
+        const text = slide ? slide.querySelector("p") : null;
+        textBox.innerHTML = text ? text.innerHTML : "";
+      }
 
       const swiper = new Swiper(".mySwiper", {
         slidesPerView: "auto",
@@ -333,9 +432,17 @@
         },
       });
 
+      new MutationObserver(() => syncTextBox()).observe(
+        document.querySelector(".mySwiper"),
+        { childList: true, subtree: true, characterData: true },
+      );
+
       function updateButtons(swiperInstance) {
+        syncTextBox(swiperInstance);
         prevBtn.style.display = swiperInstance.isBeginning ? "none" : "flex";
-        nextBtn.style.display = "flex"; // always visible, even on last slide
+        // last slide: the Pranam arrow takes the place of the next button
+        nextBtn.style.display = swiperInstance.isEnd ? "none" : "flex";
+        pranamLink.classList.toggle("is-visible", swiperInstance.isEnd);
       }
 
       nextBtn.addEventListener("click", function () {

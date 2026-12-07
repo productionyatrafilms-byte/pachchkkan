@@ -5,8 +5,8 @@ const btnGu = document.querySelector(".gujrati");
 const DEFAULT_LANG = "English";
 const STORAGE_KEY = "selectedLanguage";
 
-// translations come from assets/js/data.js, which must be loaded first
-let translations = typeof data !== "undefined" ? data : {};
+// text comes from assets/js/data.js (loaded first): key = English, keyhi = Hindi, keygj = Gujarati
+const LANG_SUFFIX = { English: "", Hindi: "hi", Gujarati: "gj" };
 
 // set active button
 function setActiveButton(activeBtn) {
@@ -16,8 +16,8 @@ function setActiveButton(activeBtn) {
 
 // apply language
 function applyLanguage(lang) {
-  const langData = translations[lang];
-  if (!langData) return;
+  const suffix = LANG_SUFFIX[lang];
+  if (suffix === undefined) return;
 
   document.documentElement.lang = lang;
 
@@ -34,8 +34,9 @@ function applyLanguage(lang) {
 
   document.querySelectorAll("[data-lang-key]").forEach((el) => {
     const key = el.getAttribute("data-lang-key");
-    if (langData[key] !== undefined) {
-      el.innerHTML = String(langData[key]).replace(/\n/g, "<br>");
+    const text = SITE_DATA[key + suffix];
+    if (text !== undefined) {
+      el.innerHTML = String(text).replace(/\n/g, "<br>");
     }
   });
 
@@ -53,10 +54,8 @@ function isPageRefresh() {
 
 // load language
 window.addEventListener("DOMContentLoaded", () => {
-  if (!Object.keys(translations).length) {
-    console.error(
-      "Translations not loaded: include assets/js/data.js before this script",
-    );
+  if (typeof SITE_DATA === "undefined") {
+    console.error("Text not loaded: include assets/js/data.js before this script");
   }
 
   let langToApply = DEFAULT_LANG;
@@ -165,7 +164,7 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  const topicLink = e.target.closest("a.topic");
+  const topicLink = e.target.closest("a.topic, a.pranam-link");
   if (topicLink) {
     const href = topicLink.getAttribute("href");
     if (href && href !== "#") {

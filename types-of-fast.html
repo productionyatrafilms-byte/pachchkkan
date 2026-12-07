@@ -13,11 +13,11 @@
         background-repeat: no-repeat;
         background-position: center;
         background-attachment: fixed;
-        overflow: hidden;
+        overflow: hidden auto;
         opacity: 1;
       }
       .page-title {
-        position: fixed;
+        position: absolute;
         top: 5%;
         left: 50%;
         width: 22vw;
@@ -37,7 +37,7 @@
         font-size: 3vw;
       }
       .language-container {
-        position: fixed;
+        position: absolute;
         top: 2.5vw;
         right: 5%;
         display: flex;
@@ -107,7 +107,6 @@
         width: 100%;
         max-width: 100%;
         overflow: visible;
-        direction: rtl; /* makes remaining slides stay on the left */
       }
 
       .mySwiper .swiper-wrapper {
@@ -201,7 +200,7 @@
         right: 20%;
       }
 
-            .topic-container {
+      .topic-container {
         position: absolute;
         bottom: 19%;
         left: 50%;
@@ -238,110 +237,177 @@
         background-color: #ffd78d;
         color: #5e29a5;
       }
+
+      /* Pranam arrow: replaces the next button on the last slide */
+      .pranam-link {
+        position: absolute;
+        top: 50%;
+        right: 17%;
+        width: 9vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        line-height: 0;
+        text-decoration: none;
+        z-index: 25;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-50%);
+        transition: opacity 0.4s ease;
+      }
+
+      .pranam-link.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        animation: pranamPop 1.2s ease-in-out infinite;
+      }
+
+      .pranam-link img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .pranam-link span {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-60%, -50%);
+        font-family: "BalooRegular", sans-serif;
+        font-size: 1.5vw;
+        line-height: 1;
+        color: #ffffff;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      @keyframes pranamPop {
+        0%,
+        100% {
+          transform: translateY(-50%) scale(1);
+        }
+        50% {
+          transform: translateY(-50%) scale(1.12);
+        }
+      }
     </style>
   </head>
   <body>
-    <div class="page-title">
-      <span data-lang-key="title"></span>
-    </div>
-    <div class="language-container">
-      <div class="english active">E</div>
-      <div class="hindi">H</div>
-      <div class="gujrati">G</div>
-    </div>
-    <a class="home-button home-btn" href="index.html">
-      <img src="./assets/images/home.png" alt="" />
-    </a>
-
-    <div class="swiper-section">
-      <div class="swiper mySwiper">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <div data-lang-key="ekasna"></div>
-              <p data-lang-key="slide-1.1"></p>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <div data-lang-key="biyasna"></div>
-              <p data-lang-key="slide-1.2"></p>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <div data-lang-key="ayambil"></div>
-              <p data-lang-key="slide-1.3"></p>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <div data-lang-key="upvas"></div>
-              <p data-lang-key="slide-1.4"></p>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <div data-lang-key="chouvihar"></div>
-              <p data-lang-key="slide-1.5"></p>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <div data-lang-key="tivihar"></div>
-              <p data-lang-key="slide-1.6"></p>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <div data-lang-key="chhatth"></div>
-              <p data-lang-key="slide-1.7"></p>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <div data-lang-key="attham"></div>
-              <p data-lang-key="slide-1.8"></p>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <div data-lang-key="atthai"></div>
-              <p data-lang-key="slide-1.9"></p>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="custom-card">
-              <div data-lang-key="masakshaman"></div>
-              <p data-lang-key="slide-1.10"></p>
-            </div>
-          </div>
+    <div class="main-container">
+      <div class="stage">
+        <div class="page-title">
+          <span data-lang-key="title"></span>
         </div>
-      </div>
+        <div class="language-container">
+          <div class="english active">E</div>
+          <div class="hindi">H</div>
+          <div class="gujrati">G</div>
+        </div>
+        <a class="home-button home-btn" href="index.html">
+          <img src="./assets/images/home.png" alt="" />
+        </a>
 
-      <div class="swiper-nav prev-btn">
-        <img src="./assets/images/prev-btn.png" alt="Previous" />
-      </div>
+        <div class="swiper-section">
+          <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <div data-lang-key="ekasna"></div>
+                  <p data-lang-key="slide-1.1"></p>
+                </div>
+              </div>
 
-      <div class="swiper-nav next-btn">
-        <img src="./assets/images/next-btn.png" alt="Next" />
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <div data-lang-key="biyasna"></div>
+                  <p data-lang-key="slide-1.2"></p>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <div data-lang-key="ayambil"></div>
+                  <p data-lang-key="slide-1.3"></p>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <div data-lang-key="upvas"></div>
+                  <p data-lang-key="slide-1.4"></p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <div data-lang-key="chouvihar"></div>
+                  <p data-lang-key="slide-1.5"></p>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <div data-lang-key="tivihar"></div>
+                  <p data-lang-key="slide-1.6"></p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <div data-lang-key="chhatth"></div>
+                  <p data-lang-key="slide-1.7"></p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <div data-lang-key="attham"></div>
+                  <p data-lang-key="slide-1.8"></p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <div data-lang-key="atthai"></div>
+                  <p data-lang-key="slide-1.9"></p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="custom-card">
+                  <div data-lang-key="masakshaman"></div>
+                  <p data-lang-key="slide-1.10"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-nav prev-btn">
+            <img src="./assets/images/prev-btn.png" alt="Previous" />
+          </div>
+
+          <div class="swiper-nav next-btn">
+            <img src="./assets/images/next-btn.png" alt="Next" />
+          </div>
+
+          <a href="pranam.html" class="pranam-link">
+            <img src="./assets/images/pranam-arrow.png" alt="" />
+            <span data-lang-key="pranam"></span>
+          </a>
+        </div>
+        <div class="topic-container">
+          <a href="instruction.html" class="topic topic-1" data-lang-key="title-1">
+          </a>
+          <a href="types-of-fast5.html" class="topic topic-2" data-lang-key="title-2"></a>
+        </div>
+    
       </div>
     </div>
-    <div class="topic-container">
-      <a href="instruction.html" class="topic topic-1" data-lang-key="title-1">
-      </a>
-      <a href="types-of-fast5.html" class="topic topic-2" data-lang-key="title-2"></a>
-    </div>
+
     <script src="./assets/js/swiper-bundle.min.js"></script>
     <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
     <script>
       const prevBtn = document.querySelector(".prev-btn");
       const nextBtn = document.querySelector(".next-btn");
+      const pranamLink = document.querySelector(".pranam-link");
 
       const swiper = new Swiper(".mySwiper", {
         slidesPerView: "auto",
@@ -358,10 +424,12 @@
           init: function () {
             prevBtn.style.display = "none";
             nextBtn.style.display = this.isEnd ? "none" : "flex";
+            pranamLink.classList.toggle("is-visible", this.isEnd);
           },
           slideChange: function () {
             prevBtn.style.display = this.isBeginning ? "none" : "flex";
             nextBtn.style.display = this.isEnd ? "none" : "flex";
+            pranamLink.classList.toggle("is-visible", this.isEnd);
           },
         },
       });

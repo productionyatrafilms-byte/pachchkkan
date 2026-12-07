@@ -81,18 +81,45 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
+}
+
+html {
   height: 100%;
+}
+
+/* scrollbar hidden, page still scrolls (y) only when the content is taller than the screen */
+::-webkit-scrollbar {
+  display: none;
 }
 
 body {
   width: 100vw !important;
-  height: 100%;
-  overflow-x: hidden;
+  min-height: 100%;
+  overflow: hidden auto;
   position: relative;
 }
 
+/* Page wrapper: at least the screen tall, grows past it only when the content demands (hidden scrollbar, y only).
+   .stage keeps the 16:9 design proportions from the width alone, so a short window scrolls instead of clipping. */
+.main-container {
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-content: space-between;
+  flex-wrap: wrap;
+  min-height: 100vh;
+}
+
+.stage {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
 .bg-img {
-  position: fixed;
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -106,7 +133,7 @@ body {
 }
 
 .bottom-img {
-  position: fixed;
+  position: absolute;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
@@ -122,7 +149,7 @@ body {
 }
 
 .home-btn {
-  position: fixed;
+  position: absolute;
   top: 2.5vw;
   left: 4%;
   width: 3.5vw;
@@ -146,7 +173,7 @@ body {
 }
 
 .page-title {
-  position: fixed;
+  position: absolute;
   top: 43%;
   left: 50%;
   width: 48vw;
@@ -177,7 +204,7 @@ body {
 }
 
 .click {
-  position: fixed;
+  position: absolute;
   top: 88%;
   left: 50%;
   transform: translate(-50%, -50%) scale(1);
@@ -225,7 +252,7 @@ body {
 }
 
 .language-container {
-  position: fixed;
+  position: absolute;
   top: 2.5vw;
   right: 5%;
   display: flex;
@@ -239,9 +266,10 @@ body {
   background-color: transparent;
   border-radius: 50vw;
   z-index: 900;
-  transform: translateX(8vw);
-  opacity: 0;
-  pointer-events: none;
+  /* visible from the very first screen (before the Click button is pressed) */
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
   transition:
     transform 0.8s ease,
     opacity 0.8s ease;
@@ -274,7 +302,8 @@ body {
 }
 
 main {
-  position: fixed;
+  position: absolute;
+  top: 0;
   margin-top: 10vw;
   width: 100%;
   height: 80%;
@@ -295,9 +324,10 @@ main {
   transform: translate(-50%, -50%);
   width: 48vw;
   height: auto;
-  background: radial-gradient(circle at center,
+  /* fades to nothing before the box edges, so no hard-edged bar shows around the arc */
+  background: radial-gradient(ellipse closest-side at center,
       rgba(255, 255, 255, 0.8) 0%,
-      rgba(255, 255, 255, 0) 80%);
+      rgba(255, 255, 255, 0) 100%);
   opacity: 0;
   transition: opacity 0.45s ease;
   z-index: 2;
@@ -470,22 +500,36 @@ main {
   left: 50%;
   transform: translateX(-50%);
   width: 2.8vw;
-  height: 2.8vw;
-  border-radius: 50%;
-  border: 0.15vw solid rgba(255, 255, 255, 0.9);
-  background: rgba(27, 26, 26, 0.336);
-  color: white;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
   cursor: pointer;
   z-index: 880;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0.2vw 0.35vw rgba(0, 0, 0, 0.25);
   transition:
     transform 0.25s ease,
-    background 0.25s ease,
-    color 0.25s ease,
     opacity 0.25s ease;
+}
+
+.slide6-nav img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: filter 0.25s ease;
+}
+
+/* one image for both arrows: the up arrow is the same image turned upside down */
+.slide6-prev img {
+  transform: rotate(180deg);
+}
+
+/* soft glow on hover */
+.slide6-nav:hover img {
+  filter: drop-shadow(0 0 0.5vw rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 1vw rgba(255, 174, 60, 0.6));
 }
 
 .slide6-prev {
@@ -494,22 +538,6 @@ main {
 
 .slide6-next {
   bottom: 0.8vw;
-}
-
-.slide6-nav i {
-  font-size: 1.3vw;
-  transition: transform 0.2s ease;
-}
-
-
-.slide6-prev:hover i::before {
-  content: "\f102";
-  transition: opacity 0.2s ease-out;
-}
-
-.slide6-next:hover i::before {
-  content: "\f103";
-  transition: opacity 0.2s ease-out;
 }
 
 .slide6-nav.is-hidden {
@@ -560,7 +588,7 @@ body.intro-started .sun-light {
 }
 
 body.intro-started .page-title {
-  top: -7%;
+  top: -3vw;
   transform: translate(-50%, 0) scale(0.5);
   border-radius: 0 0 2vw 2vw;
 }
@@ -741,21 +769,17 @@ body.intro-started main {
   left: 4%;
   top: 4%;
   width: 3vw;
-  height: 3vw;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  line-height: 0;
   text-decoration: none;
   transform: scale(1);
   transition: transform 0.3s ease;
   z-index: 50;
 }
 
-.back-btn i {
-  color: #ffae3c;
-  font-size: 3vw;
-  transition: font-size 0.3s ease;
+.back-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .back-btn:hover {
