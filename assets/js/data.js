@@ -33,21 +33,9 @@ const SITE_DATA = {
   pranamgj: "પ્રણામ",
 
   /* interior.html: in-<topic>-<slide>, -name = heading, -lead = line above the heading */
-  "in-title-1": "4 types of Aahar(food)",
-  "in-title-1hi": "आहार के 4 प्रकार",
-  "in-title-1gj": "આહારના 4 પ્રકાર",
 
-  "in-title-2": "Types of fast",
-  "in-title-2hi": "तप के प्रकार:",
-  "in-title-2gj": "તપના પ્રકાર",
 
-  "in-title-3": "How to take Pachchakkhan?",
-  "in-title-3hi": "पच्चक्खाण कैसे लें?",
-  "in-title-3gj": "પચ્ચક્ખાણ કેવી રીતે લેવા?",
 
-  "in-title-4": "How to Conclude the Pachchakkhan?",
-  "in-title-4hi": ":पच्चक्खाण कैसे पारें?",
-  "in-title-4gj": "પચ્ચક્ખાણ કેવી રીતે પાળવું?",
 
   "in-1-1-lead":
     "In Jainism, the food and drinks that we usually consume are divided into four categories :",
@@ -146,8 +134,8 @@ const SITE_DATA = {
   "in-2-3gj":
     "સૂર્યોદયના ૧.૫ પ્રહર અથવા લગભગ ૪.૫ કલાક પછી જ ભોજન કે પાણી લેવું. ",
 
-  "in-2-4-name": "Purimuddh:",
-  "in-2-4-namehi": "पुरीमुड्ढ :",
+  "in-2-4-name": "Purimaddh:",
+  "in-2-4-namehi": "पुरीमड्ढ :",
   "in-2-4-namegj": "પુરીમડ્ઢ",
 
   "in-2-4":
@@ -234,7 +222,7 @@ const SITE_DATA = {
 
   "in-2-14-name": "Chhatth:",
   "in-2-14-namehi": "छट्ठ:",
-  "in-2-14-namegj": "છઠ:",
+  "in-2-14-namegj": "છટ્ઠ:",
 
   "in-2-14": "Observing Tivihar or Chouvihar Upvas for 2 consecutive days.",
   "in-2-14hi": "लगातार २ दिनों तक तिविहार या चउविहार उपवास करना।",
@@ -350,6 +338,6 @@ const SITE_DATA = {
   "home-point-3gj": "પચ્ચક્ખાણ કેવી રીતે લેવા?",
 
   "home-point-4": "How to Conclude the Pachchakkhan?",
-  "home-point-4hi": ":पच्चक्खाण कैसे पारें?",
+  "home-point-4hi": "पच्चक्खाण कैसे पारें?",
   "home-point-4gj": "પચ્ચક્ખાણ કેવી રીતે પાળવું?",
 };

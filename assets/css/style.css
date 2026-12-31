@@ -785,3 +785,20 @@ body.intro-started main {
 .back-btn:hover {
   transform: scale(1.15);
 }
+
+/* Solid purple pill so the language toggle stands out on light backgrounds. */
+.language-container {
+  background-color: #6a2c9c;
+  box-shadow: 0 0.3vw 0.6vw rgba(0, 0, 0, 0.25);
+}
+
+.language-container div:hover,
+.language-container div.active {
+  color: #6a2c9c;
+}
+
+.language-container,
+body.it-page .language-container {
+  width: auto;
+  gap: 0.2vw;
+}

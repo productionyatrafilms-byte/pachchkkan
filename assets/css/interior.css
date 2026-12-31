@@ -41,6 +41,10 @@
   opacity: 1;
 }
 
+/* Prahar slide: blue sky and green hills instead of topic 1's */
+.is-prahar .it-bg-1, .is-prahar .it-fg-1 { opacity: 0; }
+.is-prahar .it-bg-prahar, .is-prahar .it-fg-prahar { opacity: 1; }
+
 /* sun path */
 .it-arc {
   position: absolute;
@@ -143,6 +147,8 @@
 .show-3 .it-title { min-width: 46.458vw; }
 .show-4 .it-title { min-width: 61.146vw; }
 
+.is-prahar .it-title { min-width: 16.146vw; }
+
 .it-title h1 {
   color: #5e29a5;
   font-family: "BrandeyRegular", Georgia, serif;
@@ -243,7 +249,7 @@
   overflow: hidden;
 }
 
-.it-cards img {
+.it-cards video {
   display: block;
   width: 100%;
   height: 100%;
@@ -378,3 +384,10 @@
   color: #ffffff;
   white-space: nowrap;
 }
+
+/* Prahar frame: a wider 16:9 card, so the whole video shows; arrow, pill and text move with it */
+.is-prahar .stage .it-cards { top: 9.55vw; left: 25.86vw; width: 48.3vw; }
+.is-prahar .it-cards .swiper-slide { aspect-ratio: 16 / 9; }
+.is-prahar .it-textbox { top: 38.1vw; left: 20.5vw; width: 59vw; }
+.is-prahar .it-prev { left: 20.6vw; }
+.is-prahar .it-topic-next { top: 24vw; left: 76.6vw; }
