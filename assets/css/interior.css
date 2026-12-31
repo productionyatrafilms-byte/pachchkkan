@@ -1,0 +1,380 @@
+/* interior.html - Figma 1920x1080 frames, every size in vw */
+
+.it-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.it-bg img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.it-main {
+  align-content: flex-end;
+  z-index: 1;
+}
+
+.it-fg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.show-1 .it-bg-1, .show-1 .it-fg-1,
+.show-2 .it-bg-2, .show-2 .it-fg-2,
+.show-3 .it-bg-3, .show-3 .it-fg-3,
+.show-4 .it-bg-4, .show-4 .it-fg-4 {
+  opacity: 1;
+}
+
+/* sun path */
+.it-arc {
+  position: absolute;
+  top: 6.51vw;
+  left: 11.615vw;
+  width: 76.719vw;
+  aspect-ratio: 1473 / 700;
+  overflow: hidden;
+}
+
+.it-arc span {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2.083vw solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 0.052vw rgba(255, 255, 255, 0.35) inset;
+}
+
+.it-dot {
+  position: absolute;
+  width: 2.708vw;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #fff2c6;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  z-index: 5;
+}
+
+.it-dot:hover, .it-dot:focus-visible {
+  transform: translate(-50%, -50%) scale(1.3);
+  box-shadow: 0 0 1.25vw 0.417vw rgba(255, 242, 198, 0.9);
+}
+
+.it-dot-1 { left: 19.405vw; top: 23.465vw; }
+.it-dot-2 { left: 34.203vw; top: 11.048vw; }
+.it-dot-3 { left: 65.745vw; top: 11.048vw; }
+.it-dot-4 { left: 80.543vw; top: 23.465vw; }
+
+/* the sun sits on the point of the current topic. It hangs on a wheel centred on the arc,
+   so turning the wheel carries it along the semicircle instead of cutting across */
+.it-orbit {
+  position: absolute;
+  top: 44.87vw;
+  left: 49.974vw;
+  width: 0;
+  transition: transform 1.2s ease-in-out;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.it-sun {
+  position: absolute;
+  top: 0;
+  left: 37.318vw;
+  width: 22.24vw;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+.show-1 .it-orbit { transform: rotate(-145deg); }
+.show-2 .it-orbit { transform: rotate(-115deg); }
+.show-3 .it-orbit { transform: rotate(-65deg); }
+.show-4 .it-orbit { transform: rotate(-35deg); }
+
+/* header */
+.it-home {
+  position: absolute;
+  top: 3.229vw;
+  left: 2.917vw;
+  width: 3.542vw;
+  z-index: 20;
+  transition: transform 0.25s ease;
+}
+
+.it-home:hover { transform: scale(1.12); }
+
+.it-home img { display: block; width: 100%; }
+
+.it-title {
+  position: absolute;
+  top: 0.781vw;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 43.021vw;
+  padding: 0.625vw 3.125vw;
+  border-radius: 5.469vw;
+  background-color: #ffd78d;
+  box-shadow: 0 0.208vw 0.208vw rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  text-align: center;
+  z-index: 10;
+}
+
+.show-2 .it-title { min-width: 27.604vw; }
+.show-3 .it-title { min-width: 46.458vw; }
+.show-4 .it-title { min-width: 61.146vw; }
+
+.it-title h1 {
+  color: #5e29a5;
+  font-family: "BrandeyRegular", Georgia, serif;
+  font-size: 3.125vw;
+  font-weight: 400;
+  line-height: 4.479vw;
+}
+
+.it-page .language-container {
+  top: 3.333vw;
+  right: 2.969vw;
+  width: 7.969vw;
+}
+
+/* side tabs */
+.it-tabs {
+  position: absolute;
+  top: 18.125vw;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.354vw;
+  z-index: 20;
+}
+
+.it-tab {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 4.375vw;
+  padding: 0.312vw 0.365vw 0.312vw 0;
+  border: 0;
+  border-radius: 0 2.604vw 2.604vw 0;
+  background-color: #ffffff;
+  box-shadow: 0 0.208vw 0.312vw rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  cursor: pointer;
+  transition: width 0.35s ease;
+}
+
+/* every tab is the same size; hover opens it to show the topic name */
+.it-tab:hover, .it-tab:focus-visible { width: 16.146vw; }
+
+.it-tab-label {
+  flex-shrink: 0;
+  width: 11.771vw;
+  padding: 0 0.417vw 0 0.729vw;
+  font-family: "BalooRegular", sans-serif;
+  font-size: 1.042vw;
+  font-weight: 700;
+  line-height: 1.25vw;
+  text-align: center;
+  color: #4d4d4d;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.it-tab:hover .it-tab-label, .it-tab:focus-visible .it-tab-label { opacity: 1; }
+
+.it-tab-num {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3.333vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-family: "BalooRegular", sans-serif;
+  font-size: 1.875vw;
+  font-weight: 700;
+  line-height: 1;
+  color: #000000;
+}
+
+.it-tab:nth-child(1) .it-tab-num { background-color: #60e4f5; }
+.it-tab:nth-child(2) .it-tab-num { background-color: #ffb62e; }
+.it-tab:nth-child(3) .it-tab-num { background-color: #ff8299; }
+.it-tab:nth-child(4) .it-tab-num { background-color: #acd977; }
+
+/* picture card */
+.stage .it-cards {
+  position: absolute;
+  top: 14.375vw;
+  left: 30.833vw;
+  width: 38.281vw;
+  margin: 0;
+  border: 0.312vw solid #ffffff;
+  border-radius: 3.021vw;
+  background-color: #ffffff;
+  box-shadow: 0 0.208vw 0.521vw 0.208vw rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+.it-cards .swiper-slide {
+  aspect-ratio: 723 / 479;
+  border-radius: 2.708vw;
+  overflow: hidden;
+}
+
+.it-cards img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* text box */
+.it-textbox {
+  position: absolute;
+  top: 41.406vw;
+  left: 22.969vw;
+  width: 54.01vw;
+  aspect-ratio: 1037 / 231;
+  display: flex;
+  border: 0.104vw solid #ffffff;
+  border-radius: 3.021vw;
+  background-color: rgba(255, 255, 255, 0.29);
+  backdrop-filter: blur(1.042vw);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.stage .it-texts {
+  width: 100%;
+  margin: 0;
+}
+
+.it-texts .swiper-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0.521vw 1.562vw;
+  text-align: center;
+  color: #781d52;
+  font-family: "BalooRegular", sans-serif;
+}
+
+.show-4 .it-texts .swiper-slide { color: #fff1c4; }
+
+.it-lead {
+  color: #000000;
+  font-size: 1.25vw;
+  font-weight: 700;
+  line-height: 1.875vw;
+}
+
+.it-name {
+  font-size: 1.875vw;
+  font-weight: 700;
+  line-height: 2.5vw;
+}
+
+.it-body {
+  font-size: 1.771vw;
+  font-weight: 700;
+  line-height: 2.396vw;
+}
+
+.it-texts .is-long .it-body {
+  font-size: 1.458vw;
+  line-height: 2.083vw;
+}
+
+/* arrows and end-of-topic buttons */
+.it-arrow {
+  position: absolute;
+  top: 24.01vw;
+  width: 4.167vw;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+  z-index: 15;
+}
+
+.it-arrow:hover { transform: scale(1.1); }
+.it-arrow img { display: block; width: 100%; }
+.it-prev { left: 24.323vw; }
+.it-next { left: 71.823vw; }
+
+.it-arrow[hidden], .it-topic-next[hidden] { display: none; }
+
+.it-topic-next {
+  position: absolute;
+  top: 27.135vw;
+  left: 72.396vw;
+  width: max-content;
+  max-width: 22.917vw;
+  transform: translateY(-50%);
+  padding: 0.833vw 1.458vw;
+  text-wrap: balance;
+  border: 0.208vw solid #ffd78d;
+  border-radius: 5.208vw;
+  background: linear-gradient(#e2a3f5, #a94bd6);
+  box-shadow: 0 0.208vw 0.417vw rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  font-family: "BalooRegular", sans-serif;
+  font-size: 1.562vw;
+  font-weight: 700;
+  line-height: 2.083vw;
+  cursor: pointer;
+  z-index: 15;
+  transition: transform 0.25s ease;
+}
+
+.it-topic-next:hover { transform: translateY(-50%) scale(1.08); }
+
+.it-pranam {
+  position: absolute;
+  top: 25.417vw;
+  left: 71.823vw;
+  width: 9.375vw;
+  display: none;
+  line-height: 0;
+  text-decoration: none;
+  z-index: 15;
+}
+
+.it-pranam.is-visible { display: block; }
+.it-pranam img { display: block; width: 100%; }
+
+.it-pranam span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-60%, -50%);
+  font-family: "BalooRegular", sans-serif;
+  font-size: 1.562vw;
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+}

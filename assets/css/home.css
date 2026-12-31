@@ -1,0 +1,147 @@
+/* index.html - Figma frames "home 3", "home 4", "home 5" (1920x1080), every size in vw */
+
+.bg-img {
+  background-image: url("../images/home 2.png");
+}
+
+.click {
+  z-index: 40;
+}
+
+body.intro-started .page-title {
+  top: 2.865vw;
+  transform: translate(-50%, -50%) scale(0.5);
+  border-radius: 30vw;
+}
+
+main {
+  margin-top: 0;
+  height: 100%;
+}
+
+/* hidden (not only transparent) on the title screen, so it cannot catch the Click */
+body:not(.intro-started) main {
+  visibility: hidden;
+}
+
+.home-arc {
+  position: absolute;
+  top: 7.24vw;
+  left: 11.406vw;
+  width: 76.719vw;
+  aspect-ratio: 1473 / 700;
+  overflow: hidden;
+}
+
+.home-arc span {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2.083vw solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.052vw rgba(255, 255, 255, 0.35) inset;
+}
+
+.home-dot {
+  position: absolute;
+  width: 2.708vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #fff2c6;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  z-index: 5;
+}
+
+.home-dot:hover, .home-dot:focus-visible {
+  transform: translate(-50%, -50%) scale(1.3);
+  box-shadow: 0 0 1.25vw 0.417vw rgba(255, 242, 198, 0.9);
+}
+
+.home-dot-1 { left: 19.202vw; top: 24.194vw; }
+.home-dot-2 { left: 34vw; top: 11.778vw; }
+.home-dot-3 { left: 65.542vw; top: 11.778vw; }
+.home-dot-4 { left: 80.34vw; top: 24.194vw; }
+
+.home-circle {
+  position: absolute;
+  top: 13.281vw;
+  left: 32.865vw;
+  width: 34.271vw;
+  aspect-ratio: 1;
+  display: flex;
+  border: 0.104vw solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0.208vw 0.625vw rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(0.833vw);
+  overflow: hidden;
+}
+
+.stage .home-intro {
+  width: 100%;
+  margin: 0;
+}
+
+.home-intro .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 2.708vw;
+  text-align: center;
+}
+
+.home-intro p {
+  color: #743158;
+  font-family: "BalooRegular", sans-serif;
+  font-size: 2.396vw;
+  font-weight: 700;
+  line-height: 3.594vw;
+}
+
+.home-arrow {
+  position: absolute;
+  top: 27.24vw;
+  width: 4.167vw;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 15;
+}
+
+.home-arrow img { display: block; width: 100%; }
+.home-arrow:hover { transform: scale(1.1); }
+.home-arrow.swiper-button-disabled { display: none; }
+.home-prev { left: 27.448vw; }
+.home-next { left: 68.438vw; }
+
+.home-point {
+  position: absolute;
+  width: 20.521vw;
+  aspect-ratio: 394 / 168;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 1.042vw;
+  border: 0.26vw solid #ffd78d;
+  border-radius: 4.375vw;
+  background: radial-gradient(ellipse at center, #b239cd 0%, #be5bd9 35%, #cb7ce4 65%, #e3bffc 100%);
+  box-shadow: 0 0.208vw 1.042vw 0.104vw #d799ae;
+  color: #ffffff;
+  font-family: "BalooRegular", sans-serif;
+  font-size: 1.875vw;
+  font-weight: 700;
+  line-height: 2.396vw;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+  z-index: 10;
+}
+
+.home-point:hover { transform: scale(1.07); }
+
+.home-point-1 { left: 13.594vw; top: 14.427vw; }
+.home-point-2 { left: 5.677vw; top: 27.917vw; }
+.home-point-3 { left: 68.542vw; top: 14.427vw; }
+.home-point-4 { left: 74.948vw; top: 27.917vw; }

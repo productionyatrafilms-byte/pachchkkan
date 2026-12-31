@@ -164,7 +164,7 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  const topicLink = e.target.closest("a.topic, a.pranam-link");
+  const topicLink = e.target.closest("a.topic, a.pranam-link, a.home-point, a.home-dot");
   if (topicLink) {
     const href = topicLink.getAttribute("href");
     if (href && href !== "#") {
